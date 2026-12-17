@@ -1,0 +1,57 @@
+
+import streamlit as st
+
+st.set_page_config(
+    page_title="AndaaZ Se",
+    page_icon="🍲",
+    layout="wide"
+)
+
+st.title("🍲 AndaaZ Se")
+st.subheader("Rediscover Traditional Recipes with AI")
+
+st.write(
+    "Upload a cooking video and let AndaaZ Se "
+    "transform it into a structured recipe."
+)
+
+st.divider()
+
+st.header("📹 Upload Your Cooking Video")
+
+video = st.file_uploader(
+    "Choose a cooking video",
+    type=["mp4", "mov", "avi", "mkv"]
+)
+
+if video is not None:
+    st.success("Video uploaded successfully!")
+
+    st.video(video)
+
+    st.info(
+        "Your video is ready for recipe processing. "
+        "AI recipe generation will be connected next."
+    )
+
+st.divider()
+
+st.header("✨ What AndaaZ Se Offers")
+
+col1, col2, col3 = st.columns(3)
+
+with col1:
+    st.subheader("🎥 Video Analysis")
+    st.write("Understand cooking videos.")
+
+with col2:
+    st.subheader("🥗 Ingredient Detection")
+    st.write("Identify ingredients and quantities.")
+
+with col3:
+    st.subheader("📖 Recipe Generation")
+    st.write("Create structured cooking instructions.")
+
+st.divider()
+
+st.caption("AndaaZ Se | Preserving Traditional Cooking with AI ❤️")
