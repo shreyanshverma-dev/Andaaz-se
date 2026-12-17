@@ -24,7 +24,7 @@ Our application will:
 - OpenCV
 
 ## Team
-Developed by a team of five BCA students.
+Developed by a team of four BCA students.
 
 ## Project Status
 Under Development.
