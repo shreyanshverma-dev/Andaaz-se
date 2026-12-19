@@ -1,30 +1,38 @@
-# AndaaZ Se 🥕
-### AI-Powered Traditional Recipe Generator
+# Andaaz Se 🥕
 
-## About the Project
-AndaaZ Se converts traditional family cooking videos into structured, easy-to-follow recipes using Artificial Intelligence.
+**Team Kinetics** — Shreyansh Verma · Vishnu Sharma · Arpit Tiwari · Tanmay Gupta
 
-## Problem
-Traditional cooking knowledge is often shared verbally, using approximate measurements and instructions that beginners may find difficult to understand.
+Dadi cooks by *andaaz* — "thoda sa ghee", "jab rang aa jaye". None of that survives in a written recipe. Andaaz Se records her cooking, transcribes what she says with timestamps, and turns it into a recipe a first-timer can actually follow: quantities in grams, visual cues as checkpoints, and the doubtful amounts flagged so you can ask her instead of guessing.
 
-## Our Solution
-Our application will:
-- Accept cooking videos.
-- Convert speech into text.
-- Identify ingredients and cooking instructions.
-- Generate structured recipes.
-- Preserve traditional cooking tips.
+## How it works
 
-## Technologies
-- Python
-- Streamlit
-- Amazon Transcribe
-- Amazon S3
-- Strands Agents
-- OpenCV
+```text
+Recording ──► video_processing ──► ai_agent ──► backend ──► frontend
+               (transcribe +       (andaaz →      (FastAPI)   (Streamlit:
+                timestamps)         grams, cues,               recipe card
+                                    ask-Dadi flags)            + Cook Mode)
+```
 
-## Team
-Developed by a team of four BCA students.
+Planned AWS stack: **S3** (recording storage) → **Amazon Transcribe** (speech to text) → **Strands Agents** (recipe building). The prototype runs the same pipeline locally — Whisper for transcription and a rule-based agent — with TODOs marking exactly where AWS plugs in.
 
-## Project Status
-Under Development.
+## The four parts
+
+| Folder | What it does |
+|---|---|
+| `frontend/` | Streamlit UI: upload, recipe card, Ask Dadi, Cook Mode |
+| `backend/` | FastAPI API connecting upload → transcript → recipe |
+| `ai_agent/` | Converts "thoda sa" to grams, confidence, cues, flags |
+| `video_processing/` | Transcription + timestamp alignment |
+
+## Run it
+
+```bash
+pip install streamlit fastapi uvicorn requests  # faster-whisper optional
+
+cd backend && uvicorn main:app --reload --port 8000  # terminal 1
+cd frontend && streamlit run app.py                   # terminal 2
+```
+
+No recording handy? Just hit **"Make my recipe"** — it runs on a sample gajar ka halwa transcript.
+
+Each folder has its own README with details.
